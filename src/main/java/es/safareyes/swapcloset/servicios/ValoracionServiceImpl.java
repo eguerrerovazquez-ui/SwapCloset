@@ -2,6 +2,7 @@ package es.safareyes.swapcloset.servicios;
 
 import es.safareyes.swapcloset.DTO.ValoracionRequest;
 import es.safareyes.swapcloset.DTO.ValoracionResponse;
+import es.safareyes.swapcloset.excepciones.RecursosNoEncontrados;
 import es.safareyes.swapcloset.modelos.Perfil;
 import es.safareyes.swapcloset.modelos.Solicitud;
 import es.safareyes.swapcloset.modelos.Valoracion;
@@ -29,8 +30,8 @@ public class ValoracionServiceImpl implements ValoracionService {
     @Override
     @Transactional
     public ValoracionResponse crearValoracion(Integer idSolicitud, ValoracionRequest request, Integer idPerfilValorado) {
-        Solicitud solicitud = solicitudRepository.findById(idSolicitud).orElseThrow(() -> new RuntimeException("Solicitud no encontrada con id: " + idSolicitud));
-        Perfil perfilValorado = perfilRepository.findById(idPerfilValorado).orElseThrow(() -> new RuntimeException("Perfil no encontrado con id: " + idPerfilValorado));
+        Solicitud solicitud = solicitudRepository.findById(idSolicitud).orElseThrow(() -> new RecursosNoEncontrados("Solicitud no encontrada con id: " + idSolicitud));
+        Perfil perfilValorado = perfilRepository.findById(idPerfilValorado).orElseThrow(() -> new RecursosNoEncontrados("Perfil no encontrado con id: " + idPerfilValorado));
 
         Valoracion valoracion = new Valoracion();
         valoracion.setId_perfil(perfilValorado);

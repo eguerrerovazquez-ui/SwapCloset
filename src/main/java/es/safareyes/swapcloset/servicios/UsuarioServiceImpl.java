@@ -5,6 +5,7 @@ import es.safareyes.swapcloset.DTO.PerfilResponse;
 import es.safareyes.swapcloset.DTO.UsuarioRequest;
 import es.safareyes.swapcloset.DTO.UsuarioResponse;
 import es.safareyes.swapcloset.DTO.UsuariosAfinesResponse;
+import es.safareyes.swapcloset.excepciones.RecursosNoEncontrados;
 import es.safareyes.swapcloset.mappers.UsuarioMapper;
 import es.safareyes.swapcloset.modelos.Perfil;
 import es.safareyes.swapcloset.modelos.Usuario;
@@ -34,7 +35,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     public UsuarioResponse obtenerPerfilPublico(Integer id) {
-        Usuario usuario = usuarioRepository.findById(id).orElseThrow(() -> new RuntimeException("Usuario no encontrado con la id: " + id));
+        Usuario usuario = usuarioRepository.findById(id).orElseThrow(() -> new RecursosNoEncontrados("Usuario no encontrado con la id: " + id));
 
         Perfil perfil = perfilRepository.findByUsuarioId(id);
 
@@ -56,7 +57,7 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     public UsuarioResponse actualizacionDePerfil(Integer id, UsuarioRequest request) {
-        Usuario usuario = usuarioRepository.findById(id).orElseThrow(() -> new RuntimeException("Usuario no encontrado con la id: " + id));
+        Usuario usuario = usuarioRepository.findById(id).orElseThrow(() -> new RecursosNoEncontrados("Usuario no encontrado con la id: " + id));
 
         usuario.setNombre(request.nombre());
         usuario.setEmail(request.email());

@@ -5,19 +5,23 @@ import es.safareyes.swapcloset.DTO.FotoPrendaRequest;
 import es.safareyes.swapcloset.DTO.PrendaRequest;
 import es.safareyes.swapcloset.DTO.PrendaResponse;
 import es.safareyes.swapcloset.DTO.PrendaResumenResponse;
+import es.safareyes.swapcloset.excepciones.RecursosNoEncontrados;
 import es.safareyes.swapcloset.mappers.PrendaMapper;
 import es.safareyes.swapcloset.modelos.*;
 import es.safareyes.swapcloset.repositorio.ICategoriaRepository;
 import es.safareyes.swapcloset.repositorio.IFotoPrendaRepository;
 import es.safareyes.swapcloset.repositorio.IPrendaRepository;
+import jakarta.persistence.criteria.Predicate;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.sql.Time;
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -37,20 +41,45 @@ public class PrendaServiceImpl implements PrendaService {
 
     @Override
     public Page<PrendaResumenResponse> buscarConFiltros(Integer id, String nombre, Talla talla, ModalidadIntercambio modintercambio, String foto, Pageable pageable) {
-        Page<Prenda> prendas = prendaRepository.findAll(pageable);
+        Specification<Prenda> spec = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+
+            if (id != null) {
+                predicates.add(cb.equal(root.get("id"), id));
+            }
+            if (nombre != null && !nombre.isEmpty()) {
+                predicates.add(cb.like(cb.lower(root.get("nombre")), "%" + nombre.toLowerCase() + "%"));
+            }
+            if (talla != null) {
+                predicates.add(cb.equal(root.get("talla"), talla));
+            }
+            if (modintercambio != null) {
+                predicates.add(cb.equal(root.get("modalidad"), modintercambio));
+            }
+
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+
+        Page<Prenda> prendas = prendaRepository.findAll(spec, pageable);
+
+        if (prendas.isEmpty()) {
+            throw new RecursosNoEncontrados("No se encontraron prendas con los filtros especificados");
+        }
+
         List<PrendaResumenResponse> listaDtos = prendas.getContent().stream()
-                .map(prenda ->{
+                .map(prenda -> {
                     String urlFoto = null;
-                    return PrendaMapper.toResumenResponse(prenda,urlFoto);
+                    return PrendaMapper.toResumenResponse(prenda, urlFoto);
                 })
                 .collect(Collectors.toList());
-        return new PageImpl<>(listaDtos, pageable,prendas.getTotalElements());
+
+        return new PageImpl<>(listaDtos, pageable, prendas.getTotalElements());
     }
 
     @Override
     public PrendaResponse obtenerDetalle(Integer id) {
         Prenda prenda = prendaRepository.findWithPerfilById(id)
-                .orElseThrow(() -> new RuntimeException("Prenda no encontrada"));
+                .orElseThrow(() -> new RecursosNoEncontrados("Prenda no encontrada"));
 
         return PrendaMapper.toResponse(prenda, Collections.emptyList(), Collections.emptyList());
 
@@ -72,9 +101,12 @@ public class PrendaServiceImpl implements PrendaService {
 
         if (prendaRequest.idsCategorias() != null && !prendaRequest.idsCategorias().isEmpty()) {
             List<Categoria> categorias = categoriaRepository.findAllById(prendaRequest.idsCategorias());
-            for (Categoria categoria : categorias) {
-                categoria.getPrendas().add(prendaGuardada);
-                categoriaRepository.save(categoria);
+            if (categorias.size() != prendaRequest.idsCategorias().size()) {
+                throw new RecursosNoEncontrados("No se encontraron todas las categorías especificadas");
+            }
+
+            for (Integer idCategoria : prendaRequest.idsCategorias()) {
+                prendaRepository.insertarPrendaCategoria(prendaGuardada.getId(), idCategoria);
             }
         }
 
@@ -94,7 +126,7 @@ public class PrendaServiceImpl implements PrendaService {
     @Override
     @Transactional
     public PrendaResponse actualizarPrenda(Integer id, PrendaRequest prendaRequest) {
-        Prenda prendaExistente = prendaRepository.findById(id).orElseThrow(() -> new RuntimeException("Prenda no encontrada con la id: " + id));
+        Prenda prendaExistente = prendaRepository.findById(id).orElseThrow(() -> new RecursosNoEncontrados("Prenda no encontrada con la id: " + id));
 
         prendaExistente.setNombre(prendaRequest.nombre());
         prendaExistente.setDescripcion(prendaRequest.descripcion());
@@ -108,7 +140,7 @@ public class PrendaServiceImpl implements PrendaService {
     @Override
     @Transactional
     public void eliminarPrenda(Integer id) {
-        Prenda prenda = prendaRepository.findById(id).orElseThrow(() -> new RuntimeException("Prenda no encontrada con la id: " + id));
+        Prenda prenda = prendaRepository.findById(id).orElseThrow(() -> new RecursosNoEncontrados("Prenda no encontrada con la id: " + id));
 
         prenda.setEstado(EstadosMensajes.RETIRADA);
 

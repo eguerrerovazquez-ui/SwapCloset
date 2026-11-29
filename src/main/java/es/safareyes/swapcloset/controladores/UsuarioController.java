@@ -6,6 +6,7 @@ import es.safareyes.swapcloset.DTO.UsuarioResponse;
 import es.safareyes.swapcloset.DTO.UsuariosAfinesResponse;
 import es.safareyes.swapcloset.repositorio.IUsuarioRepository;
 import es.safareyes.swapcloset.servicios.UsuarioService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,7 +27,7 @@ public class UsuarioController {
      }
 
      @PutMapping("/me")
-    public ResponseEntity<UsuarioResponse> actualizarPerfil(@RequestParam Integer id, @RequestBody UsuarioRequest request){
+    public ResponseEntity<UsuarioResponse> actualizarPerfil(@RequestParam Integer id, @Valid @RequestBody UsuarioRequest request){
          return ResponseEntity.ok(usuarioService.actualizacionDePerfil(id, request));
      }
 

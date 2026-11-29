@@ -2,6 +2,7 @@ package es.safareyes.swapcloset.servicios;
 
 import es.safareyes.swapcloset.DTO.MensajeRequest;
 import es.safareyes.swapcloset.DTO.MensajeResponse;
+import es.safareyes.swapcloset.excepciones.RecursosNoEncontrados;
 import es.safareyes.swapcloset.modelos.Mensaje;
 import es.safareyes.swapcloset.modelos.Perfil;
 import es.safareyes.swapcloset.repositorio.IMensajeRepository;
@@ -29,12 +30,16 @@ public class MensajeServiceImpl implements MensajeService {
     @Override
     @Transactional
     public MensajeResponse enviarMensaje(Integer idSolicitud, MensajeRequest request, Integer idEmisor, Integer idReceptor) {
-         Perfil emisor = perfilRepository.findById(idEmisor).orElseThrow(() -> new RuntimeException("Perfil emisor no encontrado con id: " + idEmisor));
-         Perfil receptor = perfilRepository.findById(idReceptor).orElseThrow(() -> new RuntimeException("Perfil receptor no encontrado con id: " + idReceptor));
+         Perfil emisor = perfilRepository.findById(idEmisor).orElseThrow(() -> new RecursosNoEncontrados("Perfil emisor no encontrado con id: " + idEmisor));
+         Perfil receptor = perfilRepository.findById(idReceptor).orElseThrow(() -> new RecursosNoEncontrados("Perfil receptor no encontrado con id: " + idReceptor));
 
          Mensaje mensaje = new Mensaje();
          mensaje.setPerfile(emisor);
          mensaje.setPerfilr(receptor);
+         if (request.contenido().isEmpty())
+         {
+             throw new RecursosNoEncontrados("El contenido del mensaje no puede estar vacío");
+         }
          mensaje.setContenido(request.contenido());
          mensaje.setFeachaenvio(new Timestamp(System.currentTimeMillis()));
 

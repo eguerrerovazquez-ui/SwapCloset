@@ -2,6 +2,7 @@ package es.safareyes.swapcloset.servicios;
 
 import es.safareyes.swapcloset.DTO.SolicitudRequest;
 import es.safareyes.swapcloset.DTO.SolicitudResponse;
+import es.safareyes.swapcloset.excepciones.RecursosNoEncontrados;
 import es.safareyes.swapcloset.modelos.Estados;
 import es.safareyes.swapcloset.modelos.Perfil;
 import es.safareyes.swapcloset.modelos.Prenda;
@@ -33,14 +34,14 @@ public class SolicitudServiceImpl implements SolicitudService {
     @Transactional
     public SolicitudResponse crearSolicitud(SolicitudRequest solicitudRequest, Integer idPerfil) {
 
-        Perfil perfilSolicitante = perfilRepository.findById(idPerfil).orElseThrow(() -> new RuntimeException("Perfil no encontrado con id: " + idPerfil));
+        Perfil perfilSolicitante = perfilRepository.findById(idPerfil).orElseThrow(() -> new RecursosNoEncontrados("Perfil no encontrado con id: " + idPerfil));
 
-        Prenda prendaSolicitada = prendaRepository.findById(solicitudRequest.idPrendaSolicitada()).orElseThrow(() -> new RuntimeException("Prenda no encontrada"));
+        Prenda prendaSolicitada = prendaRepository.findById(solicitudRequest.idPrendaSolicitada()).orElseThrow(() -> new RecursosNoEncontrados("Prenda no encontrada"));
 
         Perfil perfilDestinatario = prendaSolicitada.getPerfil();
 
         if (solicitudRequest.idPrendaOfrecida()!=null){
-            prendaRepository.findById(solicitudRequest.idPrendaOfrecida()).orElseThrow(() -> new RuntimeException("Prenda no encontrada"));
+            prendaRepository.findById(solicitudRequest.idPrendaOfrecida()).orElseThrow(() -> new RecursosNoEncontrados("Prenda no encontrada"));
         }
 
         Solicitud solicitud = new Solicitud();
@@ -78,7 +79,7 @@ public class SolicitudServiceImpl implements SolicitudService {
     @Override
     @Transactional
     public SolicitudResponse cambiarEstadoSolicitud(Integer id, String nuevoEstado) {
-        Solicitud solicitud = solicitudRepository.findById(id).orElseThrow(() -> new RuntimeException("Solicitud no encontrada con id: " + id));
+        Solicitud solicitud = solicitudRepository.findById(id).orElseThrow(() -> new RecursosNoEncontrados("Solicitud no encontrada con id: " + id));
 
         Estados estadosEnum;
 
