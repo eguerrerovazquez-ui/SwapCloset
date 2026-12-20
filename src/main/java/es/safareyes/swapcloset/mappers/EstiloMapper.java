@@ -1,7 +1,7 @@
 package es.safareyes.swapcloset.mappers;
 
-import es.safareyes.swapcloset.DTO.EstiloRequest;
-import es.safareyes.swapcloset.DTO.EstiloResponse;
+import es.safareyes.swapcloset.DTO.request.EstiloRequest;
+import es.safareyes.swapcloset.DTO.response.EstiloResponse;
 import es.safareyes.swapcloset.modelos.Estilo;
 
 public final class EstiloMapper {

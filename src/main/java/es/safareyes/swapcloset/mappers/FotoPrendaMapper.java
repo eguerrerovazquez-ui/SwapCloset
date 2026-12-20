@@ -1,7 +1,7 @@
 package es.safareyes.swapcloset.mappers;
 
-import es.safareyes.swapcloset.DTO.FotoPrendaRequest;
-import es.safareyes.swapcloset.DTO.FotoPrendaResponse;
+import es.safareyes.swapcloset.DTO.request.FotoPrendaRequest;
+import es.safareyes.swapcloset.DTO.response.FotoPrendaResponse;
 import es.safareyes.swapcloset.modelos.FotoPrenda;
 import es.safareyes.swapcloset.modelos.Prenda;
 

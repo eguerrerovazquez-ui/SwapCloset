@@ -1,6 +1,6 @@
 package es.safareyes.swapcloset.servicios;
 
-import es.safareyes.swapcloset.DTO.InformeActividadResponse;
+import es.safareyes.swapcloset.DTO.response.InformeActividadResponse;
 import java.util.List;
 
 public interface InformeService {

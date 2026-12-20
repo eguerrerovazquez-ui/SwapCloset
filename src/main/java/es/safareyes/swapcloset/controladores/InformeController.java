@@ -1,6 +1,6 @@
 package es.safareyes.swapcloset.controladores;
 
-import es.safareyes.swapcloset.DTO.InformeActividadResponse;
+import es.safareyes.swapcloset.DTO.response.InformeActividadResponse;
 import es.safareyes.swapcloset.servicios.InformeService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

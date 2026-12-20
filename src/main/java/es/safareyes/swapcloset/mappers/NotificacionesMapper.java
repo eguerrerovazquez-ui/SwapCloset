@@ -1,7 +1,7 @@
 package es.safareyes.swapcloset.mappers;
 
-import es.safareyes.swapcloset.DTO.NotificacionesRequest;
-import es.safareyes.swapcloset.DTO.NotificacionesResponse;
+import es.safareyes.swapcloset.DTO.request.NotificacionesRequest;
+import es.safareyes.swapcloset.DTO.response.NotificacionesResponse;
 import es.safareyes.swapcloset.modelos.Notificaciones;
 import es.safareyes.swapcloset.modelos.Perfil;
 import org.springframework.stereotype.Component;

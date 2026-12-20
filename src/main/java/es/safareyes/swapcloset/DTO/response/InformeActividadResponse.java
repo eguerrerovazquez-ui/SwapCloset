@@ -1,4 +1,4 @@
-package es.safareyes.swapcloset.DTO;
+package es.safareyes.swapcloset.DTO.response;
 
 import java.time.YearMonth;
 

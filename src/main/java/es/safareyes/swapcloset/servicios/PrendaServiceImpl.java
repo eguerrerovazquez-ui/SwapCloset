@@ -1,10 +1,10 @@
 package es.safareyes.swapcloset.servicios;
 
 
-import es.safareyes.swapcloset.DTO.FotoPrendaRequest;
-import es.safareyes.swapcloset.DTO.PrendaRequest;
-import es.safareyes.swapcloset.DTO.PrendaResponse;
-import es.safareyes.swapcloset.DTO.PrendaResumenResponse;
+import es.safareyes.swapcloset.DTO.request.FotoPrendaRequest;
+import es.safareyes.swapcloset.DTO.request.PrendaRequest;
+import es.safareyes.swapcloset.DTO.response.PrendaResponse;
+import es.safareyes.swapcloset.DTO.response.PrendaResumenResponse;
 import es.safareyes.swapcloset.excepciones.RecursosNoEncontrados;
 import es.safareyes.swapcloset.mappers.PrendaMapper;
 import es.safareyes.swapcloset.modelos.*;
@@ -19,7 +19,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
-import java.sql.Time;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Collections;

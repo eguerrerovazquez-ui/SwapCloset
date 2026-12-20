@@ -1,7 +1,7 @@
 package es.safareyes.swapcloset.mappers;
 
-import es.safareyes.swapcloset.DTO.SolicitudRequest;
-import es.safareyes.swapcloset.DTO.SolicitudResponse;
+import es.safareyes.swapcloset.DTO.request.SolicitudRequest;
+import es.safareyes.swapcloset.DTO.response.SolicitudResponse;
 import es.safareyes.swapcloset.modelos.Perfil;
 import es.safareyes.swapcloset.modelos.Solicitud;
 import org.springframework.stereotype.Component;

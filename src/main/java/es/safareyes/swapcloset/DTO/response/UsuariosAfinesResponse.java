@@ -1,4 +1,4 @@
-package es.safareyes.swapcloset.DTO;
+package es.safareyes.swapcloset.DTO.response;
 
 import java.math.BigDecimal;
 import java.util.List;

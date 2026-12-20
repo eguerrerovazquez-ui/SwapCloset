@@ -1,10 +1,10 @@
 package es.safareyes.swapcloset.mappers;
 
-import es.safareyes.swapcloset.DTO.EstiloResponse;
-import es.safareyes.swapcloset.DTO.PerfilRequest;
-import es.safareyes.swapcloset.DTO.PerfilResponse;
-import es.safareyes.swapcloset.DTO.PrendaResumenResponse;
-import es.safareyes.swapcloset.DTO.PropietarioResponse;
+import es.safareyes.swapcloset.DTO.response.EstiloResponse;
+import es.safareyes.swapcloset.DTO.request.PerfilRequest;
+import es.safareyes.swapcloset.DTO.response.PerfilResponse;
+import es.safareyes.swapcloset.DTO.response.PrendaResumenResponse;
+import es.safareyes.swapcloset.DTO.response.PropietarioResponse;
 import es.safareyes.swapcloset.modelos.Perfil;
 import es.safareyes.swapcloset.modelos.Usuario;
 

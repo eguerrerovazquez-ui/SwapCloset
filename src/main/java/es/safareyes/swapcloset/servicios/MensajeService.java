@@ -1,7 +1,7 @@
 package es.safareyes.swapcloset.servicios;
 
-import es.safareyes.swapcloset.DTO.MensajeRequest;
-import es.safareyes.swapcloset.DTO.MensajeResponse;
+import es.safareyes.swapcloset.DTO.request.MensajeRequest;
+import es.safareyes.swapcloset.DTO.response.MensajeResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

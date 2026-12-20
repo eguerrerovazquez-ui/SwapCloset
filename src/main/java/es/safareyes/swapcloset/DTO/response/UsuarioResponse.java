@@ -1,4 +1,4 @@
-package es.safareyes.swapcloset.DTO;
+package es.safareyes.swapcloset.DTO.response;
 
 public record UsuarioResponse(
         Integer id,

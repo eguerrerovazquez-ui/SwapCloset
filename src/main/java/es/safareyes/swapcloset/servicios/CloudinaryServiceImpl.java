@@ -10,11 +10,11 @@ import java.io.IOException;
 import java.util.Map;
 
 @Service
-public class ClaudinaryServiceImpl {
+public class CloudinaryServiceImpl {
 
         private final Cloudinary cloudinary;
 
-        public ClaudinaryServiceImpl(
+        public CloudinaryServiceImpl(
                 @Value("${CLOUD_NAME}") String cloudName,
                 @Value("${API_KEY}") String apiKey,
                 @Value("${API_SECRET}") String apiSecret) {
@@ -26,7 +26,7 @@ public class ClaudinaryServiceImpl {
                 ));
         }
 
-        public String upload(MultipartFile file) throws IOException {
+        public String subir(MultipartFile file) throws IOException {
             if (file == null || file.isEmpty()) {
                 return null;
             }

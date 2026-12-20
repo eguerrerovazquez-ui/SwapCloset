@@ -1,7 +1,7 @@
 package es.safareyes.swapcloset.servicios;
 
-import es.safareyes.swapcloset.DTO.SolicitudRequest;
-import es.safareyes.swapcloset.DTO.SolicitudResponse;
+import es.safareyes.swapcloset.DTO.request.SolicitudRequest;
+import es.safareyes.swapcloset.DTO.response.SolicitudResponse;
 import es.safareyes.swapcloset.excepciones.RecursosNoEncontrados;
 import es.safareyes.swapcloset.modelos.Estados;
 import es.safareyes.swapcloset.modelos.Perfil;

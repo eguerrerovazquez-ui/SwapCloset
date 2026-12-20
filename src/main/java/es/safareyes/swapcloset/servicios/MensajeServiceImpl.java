@@ -1,7 +1,7 @@
 package es.safareyes.swapcloset.servicios;
 
-import es.safareyes.swapcloset.DTO.MensajeRequest;
-import es.safareyes.swapcloset.DTO.MensajeResponse;
+import es.safareyes.swapcloset.DTO.request.MensajeRequest;
+import es.safareyes.swapcloset.DTO.response.MensajeResponse;
 import es.safareyes.swapcloset.excepciones.RecursosNoEncontrados;
 import es.safareyes.swapcloset.modelos.Mensaje;
 import es.safareyes.swapcloset.modelos.Perfil;

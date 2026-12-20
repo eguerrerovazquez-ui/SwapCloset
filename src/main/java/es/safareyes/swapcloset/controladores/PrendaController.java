@@ -1,17 +1,15 @@
 package es.safareyes.swapcloset.controladores;
 
 
-import es.safareyes.swapcloset.DTO.PrendaRequest;
-import es.safareyes.swapcloset.DTO.PrendaResponse;
-import es.safareyes.swapcloset.DTO.PrendaResumenResponse;
+import es.safareyes.swapcloset.DTO.request.PrendaRequest;
+import es.safareyes.swapcloset.DTO.response.PrendaResponse;
+import es.safareyes.swapcloset.DTO.response.PrendaResumenResponse;
 import es.safareyes.swapcloset.modelos.ModalidadIntercambio;
 import es.safareyes.swapcloset.modelos.Talla;
 import es.safareyes.swapcloset.servicios.PrendaService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springdoc.core.annotations.ParameterObject;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

@@ -1,7 +1,6 @@
 package es.safareyes.swapcloset.servicios;
 
-import es.safareyes.swapcloset.DTO.CategoriaResponse;
-import es.safareyes.swapcloset.modelos.Categoria;
+import es.safareyes.swapcloset.DTO.response.CategoriaResponse;
 import es.safareyes.swapcloset.repositorio.ICategoriaRepository;
 import org.springframework.stereotype.Service;
 

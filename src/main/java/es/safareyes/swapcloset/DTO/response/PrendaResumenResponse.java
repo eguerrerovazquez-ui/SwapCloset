@@ -1,4 +1,4 @@
-package es.safareyes.swapcloset.DTO;
+package es.safareyes.swapcloset.DTO.response;
 
 import es.safareyes.swapcloset.modelos.ModalidadIntercambio;
 import es.safareyes.swapcloset.modelos.Talla;

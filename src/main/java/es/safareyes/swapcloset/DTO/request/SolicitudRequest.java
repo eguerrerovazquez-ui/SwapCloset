@@ -1,4 +1,4 @@
-package es.safareyes.swapcloset.DTO;
+package es.safareyes.swapcloset.DTO.request;
 
 import es.safareyes.swapcloset.modelos.TipoSolicitud;
 import jakarta.validation.constraints.NotNull;

@@ -1,10 +1,9 @@
 package es.safareyes.swapcloset.controladores;
 
 
-import es.safareyes.swapcloset.DTO.UsuarioRequest;
-import es.safareyes.swapcloset.DTO.UsuarioResponse;
-import es.safareyes.swapcloset.DTO.UsuariosAfinesResponse;
-import es.safareyes.swapcloset.repositorio.IUsuarioRepository;
+import es.safareyes.swapcloset.DTO.request.UsuarioRequest;
+import es.safareyes.swapcloset.DTO.response.UsuarioResponse;
+import es.safareyes.swapcloset.DTO.response.UsuariosAfinesResponse;
 import es.safareyes.swapcloset.servicios.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;

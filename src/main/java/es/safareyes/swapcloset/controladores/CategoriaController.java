@@ -1,7 +1,7 @@
 package es.safareyes.swapcloset.controladores;
 
 
-import es.safareyes.swapcloset.DTO.CategoriaResponse;
+import es.safareyes.swapcloset.DTO.response.CategoriaResponse;
 import es.safareyes.swapcloset.servicios.CategoriaService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

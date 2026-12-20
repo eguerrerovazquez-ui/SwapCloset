@@ -1,6 +1,6 @@
 package es.safareyes.swapcloset.servicios;
 
-import es.safareyes.swapcloset.DTO.CategoriaResponse;
+import es.safareyes.swapcloset.DTO.response.CategoriaResponse;
 
 import java.util.List;
 

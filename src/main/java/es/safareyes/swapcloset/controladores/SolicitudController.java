@@ -1,6 +1,11 @@
 package es.safareyes.swapcloset.controladores;
 
-import es.safareyes.swapcloset.DTO.*;
+import es.safareyes.swapcloset.DTO.request.MensajeRequest;
+import es.safareyes.swapcloset.DTO.request.SolicitudRequest;
+import es.safareyes.swapcloset.DTO.request.ValoracionRequest;
+import es.safareyes.swapcloset.DTO.response.MensajeResponse;
+import es.safareyes.swapcloset.DTO.response.SolicitudResponse;
+import es.safareyes.swapcloset.DTO.response.ValoracionResponse;
 import es.safareyes.swapcloset.modelos.Estados;
 import es.safareyes.swapcloset.servicios.MensajeService;
 import es.safareyes.swapcloset.servicios.SolicitudService;

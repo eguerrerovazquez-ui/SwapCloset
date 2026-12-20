@@ -1,7 +1,7 @@
 package es.safareyes.swapcloset.mappers;
 
-import es.safareyes.swapcloset.DTO.CategoriaRequest;
-import es.safareyes.swapcloset.DTO.CategoriaResponse;
+import es.safareyes.swapcloset.DTO.request.CategoriaRequest;
+import es.safareyes.swapcloset.DTO.response.CategoriaResponse;
 import es.safareyes.swapcloset.modelos.Categoria;
 
 public final class CategoriaMapper {
